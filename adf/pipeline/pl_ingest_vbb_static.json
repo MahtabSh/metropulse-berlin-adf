@@ -42,7 +42,13 @@
 				"outputs": [
 					{
 						"referenceName": "ds_adls_raw_vbb_gtfs_zip",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_path": {
+								"value": "@concat('vbb/gtfs-static/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId)",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
