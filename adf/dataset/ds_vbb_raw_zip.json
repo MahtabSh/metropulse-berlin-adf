@@ -13,6 +13,9 @@
 				"fileName": "gtfs.zip",
 				"folderPath": "vbb/gtfs-static/first-run",
 				"fileSystem": "raw"
+			},
+			"compression": {
+				"type": "ZipDeflate"
 			}
 		}
 	}
