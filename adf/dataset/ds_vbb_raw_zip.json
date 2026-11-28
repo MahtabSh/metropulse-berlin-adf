@@ -11,7 +11,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": "gtfs.zip",
-				"folderPath": "\tvbb/gtfs-static/first-run",
+				"folderPath": "vbb/gtfs-static/first-run",
 				"fileSystem": "raw"
 			}
 		}
