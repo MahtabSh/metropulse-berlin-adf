@@ -1,0 +1,19 @@
+{
+	"name": "ds_adls_raw_weather_json",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_metropulse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "weather.json",
+				"folderPath": "open-meteo/weather/first-run",
+				"fileSystem": "raw"
+			}
+		}
+	}
+}
