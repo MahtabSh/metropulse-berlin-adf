@@ -1,0 +1,18 @@
+{
+	"name": "ds_vbb_staging_files",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_metropulse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "vbb/gtfs-static/first-run",
+				"fileSystem": "staging"
+			}
+		}
+	}
+}

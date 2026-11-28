@@ -1,0 +1,19 @@
+{
+	"name": "ds_vbb_raw_zip",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_metropulse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "gtfs.zip",
+				"folderPath": "\tvbb/gtfs-static/first-run",
+				"fileSystem": "raw"
+			}
+		}
+	}
+}
