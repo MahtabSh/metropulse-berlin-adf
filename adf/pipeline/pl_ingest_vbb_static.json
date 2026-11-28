@@ -47,6 +47,11 @@
 				]
 			}
 		],
+		"parameters": {
+			"ingestion_date": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
