@@ -35,18 +35,48 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "ds_http_open_meteo_binary",
-						"type": "DatasetReference"
+						"referenceName": "ds_http_binary",
+						"type": "DatasetReference",
+						"parameters": {
+							"source_url": {
+								"value": "@pipeline().parameters.source_url",
+								"type": "Expression"
+							}
+						}
 					}
 				],
 				"outputs": [
 					{
-						"referenceName": "ds_adls_raw_weather_json",
-						"type": "DatasetReference"
+						"referenceName": "ds_adls_raw_binary",
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_path": {
+								"value": "@concat(pipeline().parameters.target_prefix, '/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId)",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.file_name",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
 		],
+		"parameters": {
+			"source_url": {
+				"type": "string"
+			},
+			"target_prefix": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			},
+			"ingestion_date": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
