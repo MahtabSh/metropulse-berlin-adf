@@ -2,7 +2,7 @@
 	"name": "ds_adls_raw_vbb_gtfs_zip",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "ls_adls_metropulse_dev",
+			"referenceName": "ls_adls_metropulse",
 			"type": "LinkedServiceReference"
 		},
 		"annotations": [],
