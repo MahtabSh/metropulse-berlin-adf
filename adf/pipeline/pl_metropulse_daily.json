@@ -1,0 +1,72 @@
+{
+	"name": "pl_metropulse_daily",
+	"properties": {
+		"activities": [
+			{
+				"name": "Run_Source_Ingestion",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_ingest_sources",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"ingestion_date": {
+							"value": "@pipeline().parameters.ingestion_date",
+							"type": "Expression"
+						},
+						"batch_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						}
+					}
+				}
+			},
+			{
+				"name": "Run_VBB_Extraction",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Run_Source_Ingestion",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_prepare_vbb_static",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"batch_run_id": {
+							"value": "@pipeline().RunId",
+							"type": "Expression"
+						},
+						"ingestion_date": {
+							"value": "@pipeline().parameters.ingestion_date",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"parameters": {
+			"ingestion_date": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}

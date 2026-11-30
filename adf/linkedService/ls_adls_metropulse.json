@@ -1,0 +1,10 @@
+{
+	"name": "ls_adls_metropulse",
+	"properties": {
+		"annotations": [],
+		"type": "AzureBlobFS",
+		"typeProperties": {
+			"url": "https://stmetropulsedev.dfs.core.windows.net/"
+		}
+	}
+}

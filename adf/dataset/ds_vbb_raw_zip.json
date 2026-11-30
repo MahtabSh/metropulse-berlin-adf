@@ -1,0 +1,30 @@
+{
+	"name": "ds_vbb_raw_zip",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_metropulse",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"folder_path": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "gtfs.zip",
+				"folderPath": {
+					"value": "@dataset().folder_path",
+					"type": "Expression"
+				},
+				"fileSystem": "raw"
+			},
+			"compression": {
+				"type": "ZipDeflate"
+			}
+		}
+	}
+}

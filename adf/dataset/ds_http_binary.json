@@ -1,0 +1,27 @@
+{
+	"name": "ds_http_binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_http_public",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"url": {
+					"value": "@dataset().source_url",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"source_url": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation"
+			}
+		}
+	}
+}
