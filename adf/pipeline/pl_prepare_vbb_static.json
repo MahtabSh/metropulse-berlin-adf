@@ -57,7 +57,13 @@
 				"outputs": [
 					{
 						"referenceName": "ds_vbb_staging_files",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_path": {
+								"value": "@concat('vbb/gtfs-static/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().parameters.batch_run_id)",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
