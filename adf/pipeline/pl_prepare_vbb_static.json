@@ -20,11 +20,6 @@
 						"storeSettings": {
 							"type": "AzureBlobFSReadSettings",
 							"recursive": true,
-							"wildcardFolderPath": {
-								"value": "@concat('vbb/gtfs-static/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().parameters.batch_run_id)",
-								"type": "Expression"
-							},
-							"wildcardFileName": "gtfs.zip",
 							"deleteFilesAfterCompletion": false
 						},
 						"formatSettings": {
