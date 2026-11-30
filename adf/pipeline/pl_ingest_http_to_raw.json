@@ -51,7 +51,7 @@
 						"type": "DatasetReference",
 						"parameters": {
 							"folder_path": {
-								"value": "@concat(pipeline().parameters.target_prefix, '/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId)",
+								"value": "@concat(pipeline().parameters.target_prefix, '/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().parameters.batch_run_id)",
 								"type": "Expression"
 							},
 							"file_name": {
@@ -74,6 +74,9 @@
 				"type": "string"
 			},
 			"ingestion_date": {
+				"type": "string"
+			},
+			"batch_run_id": {
 				"type": "string"
 			}
 		},

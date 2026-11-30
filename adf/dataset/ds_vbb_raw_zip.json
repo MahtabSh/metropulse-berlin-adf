@@ -5,13 +5,21 @@
 			"referenceName": "ls_adls_metropulse",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"folder_path": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "Binary",
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": "gtfs.zip",
-				"folderPath": "vbb/gtfs-static/first-run",
+				"folderPath": {
+					"value": "@dataset().folder_path",
+					"type": "Expression"
+				},
 				"fileSystem": "raw"
 			},
 			"compression": {

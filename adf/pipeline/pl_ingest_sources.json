@@ -82,6 +82,10 @@
 									"ingestion_date": {
 										"value": "@pipeline().parameters.ingestion_date",
 										"type": "Expression"
+									},
+									"batch_run_id": {
+										"value": "@pipeline().parameters.batch_run_id",
+										"type": "Expression"
 									}
 								}
 							}
@@ -92,6 +96,9 @@
 		],
 		"parameters": {
 			"ingestion_date": {
+				"type": "string"
+			},
+			"batch_run_id": {
 				"type": "string"
 			}
 		},

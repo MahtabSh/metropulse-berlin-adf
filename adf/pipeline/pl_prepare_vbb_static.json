@@ -20,6 +20,11 @@
 						"storeSettings": {
 							"type": "AzureBlobFSReadSettings",
 							"recursive": true,
+							"wildcardFolderPath": {
+								"value": "@concat('vbb/gtfs-static/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().parameters.batch_run_id)",
+								"type": "Expression"
+							},
+							"wildcardFileName": "gtfs.zip",
 							"deleteFilesAfterCompletion": false
 						},
 						"formatSettings": {
@@ -40,7 +45,13 @@
 				"inputs": [
 					{
 						"referenceName": "ds_vbb_raw_zip",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_path": {
+								"value": "@concat('vbb/gtfs-static/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().parameters.batch_run_id)",
+								"type": "Expression"
+							}
+						}
 					}
 				],
 				"outputs": [
@@ -51,6 +62,14 @@
 				]
 			}
 		],
+		"parameters": {
+			"batch_run_id": {
+				"type": "string"
+			},
+			"ingestion_date": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
