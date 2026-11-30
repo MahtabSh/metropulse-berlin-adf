@@ -1,0 +1,85 @@
+{
+	"name": "pl_ingest_http_to_raw",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy_HTTP_To_Raw",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "HttpReadSettings",
+							"requestMethod": "GET"
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "ds_http_binary",
+						"type": "DatasetReference",
+						"parameters": {
+							"source_url": {
+								"value": "@pipeline().parameters.source_url",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ds_adls_raw_binary",
+						"type": "DatasetReference",
+						"parameters": {
+							"folder_path": {
+								"value": "@concat(pipeline().parameters.target_prefix, '/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().parameters.batch_run_id)",
+								"type": "Expression"
+							},
+							"file_name": {
+								"value": "@pipeline().parameters.file_name",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"source_url": {
+				"type": "string"
+			},
+			"target_prefix": {
+				"type": "string"
+			},
+			"file_name": {
+				"type": "string"
+			},
+			"ingestion_date": {
+				"type": "string"
+			},
+			"batch_run_id": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}

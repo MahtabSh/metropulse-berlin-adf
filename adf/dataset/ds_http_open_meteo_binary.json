@@ -1,0 +1,17 @@
+{
+	"name": "ds_http_open_meteo_binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_http_open_meteo",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation",
+				"relativeUrl": "v1/forecast?latitude=52.5256&longitude=13.3691&hourly=temperature_2m&timezone=Europe%2FBerlin&forecast_days=1"
+			}
+		}
+	}
+}

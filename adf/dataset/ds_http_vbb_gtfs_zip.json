@@ -1,0 +1,16 @@
+{
+	"name": "ds_http_vbb_gtfs_zip",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_http_vbb",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "HttpServerLocation"
+			}
+		}
+	}
+}
