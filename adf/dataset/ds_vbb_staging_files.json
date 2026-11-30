@@ -17,9 +17,6 @@
 				"type": "AzureBlobFSLocation",
 				"folderPath": "@dataset().parameters.folder_path",
 				"fileSystem": "staging"
-			},
-			"compression": {
-				"type": "ZipDeflate"
 			}
 		}
 	}
