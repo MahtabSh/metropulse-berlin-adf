@@ -1,0 +1,31 @@
+{
+  "name": "ds_vbb_stops_quality_sink",
+  "properties": {
+    "linkedServiceName": {
+      "referenceName": "ls_adls_metropulse",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "folder_path": {
+        "type": "String"
+      }
+    },
+    "type": "DelimitedText",
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobFSLocation",
+        "fileSystem": "staging",
+        "folderPath": {
+          "value": "@dataset().folder_path",
+          "type": "Expression"
+        }
+      },
+      "columnDelimiter": ",",
+      "escapeChar": "\"",
+      "quoteChar": "\"",
+      "firstRowAsHeader": true,
+      "fileExtension": ".csv"
+    },
+    "schema": []
+  }
+}

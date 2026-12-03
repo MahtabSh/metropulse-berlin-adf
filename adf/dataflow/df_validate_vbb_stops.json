@@ -1,0 +1,48 @@
+{
+  "name": "df_validate_vbb_stops",
+  "properties": {
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "sources": [
+        {
+          "name": "StopsSource",
+          "dataset": {
+            "referenceName": "ds_vbb_stops_source",
+            "type": "DatasetReference"
+          }
+        }
+      ],
+      "sinks": [
+        {
+          "name": "AcceptedStops",
+          "dataset": {
+            "referenceName": "ds_vbb_stops_quality_sink",
+            "type": "DatasetReference"
+          }
+        },
+        {
+          "name": "QuarantinedStops",
+          "dataset": {
+            "referenceName": "ds_vbb_stops_quality_sink",
+            "type": "DatasetReference"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "name": "SplitStops"
+        },
+        {
+          "name": "AddRejectReason"
+        }
+      ],
+      "scriptLines": [
+        "source(output(stop_id as string, stop_code as string, stop_name as string, stop_desc as string, stop_lat as string, stop_lon as string, location_type as string, parent_station as string, wheelchair_boarding as string, platform_code as string, zone_id as string, level_id as string), allowSchemaDrift: true, validateSchema: true, ignoreNoFilesFound: false, multiLineRow: true) ~> StopsSource",
+        "StopsSource split(isNull(stop_id) || trim(stop_id) == '', disjoint: false) ~> SplitStops@(Rejected, Accepted)",
+        "SplitStops@Rejected derive(reject_reason = 'missing_stop_id') ~> AddRejectReason",
+        "SplitStops@Accepted sink(allowSchemaDrift: true, validateSchema: false, truncate: false, skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true) ~> AcceptedStops",
+        "AddRejectReason sink(allowSchemaDrift: true, validateSchema: false, truncate: false, skipDuplicateMapInputs: true, skipDuplicateMapOutputs: true) ~> QuarantinedStops"
+      ]
+    }
+  }
+}

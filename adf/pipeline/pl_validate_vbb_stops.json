@@ -1,0 +1,57 @@
+{
+  "name": "pl_validate_vbb_stops",
+  "properties": {
+    "parameters": {
+      "stops_folder": {
+        "type": "String"
+      }
+    },
+    "activities": [
+      {
+        "name": "Validate_Stops",
+        "type": "ExecuteDataFlow",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "dataflow": {
+            "referenceName": "df_validate_vbb_stops",
+            "type": "DataFlowReference",
+            "datasetParameters": {
+              "StopsSource": {
+                "folder_path": {
+                  "value": "@pipeline().parameters.stops_folder",
+                  "type": "Expression"
+                }
+              },
+              "AcceptedStops": {
+                "folder_path": {
+                  "value": "@concat('_quality/validated/', pipeline().RunId)",
+                  "type": "Expression"
+                }
+              },
+              "QuarantinedStops": {
+                "folder_path": {
+                  "value": "@concat('_quality/quarantine/', pipeline().RunId)",
+                  "type": "Expression"
+                }
+              }
+            }
+          },
+          "compute": {
+            "coreCount": 8,
+            "computeType": "General"
+          },
+          "traceLevel": "Fine"
+        }
+      }
+    ],
+    "annotations": []
+  }
+}
