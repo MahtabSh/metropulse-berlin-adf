@@ -1,0 +1,73 @@
+{
+	"name": "ds_vbb_stops_source",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_metropulse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "stops.txt",
+				"folderPath": "_test/stops-fixture",
+				"fileSystem": "staging"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "stop_id",
+				"type": "String"
+			},
+			{
+				"name": "stop_code",
+				"type": "String"
+			},
+			{
+				"name": "stop_name",
+				"type": "String"
+			},
+			{
+				"name": "stop_desc",
+				"type": "String"
+			},
+			{
+				"name": "stop_lat",
+				"type": "String"
+			},
+			{
+				"name": "stop_lon",
+				"type": "String"
+			},
+			{
+				"name": "location_type",
+				"type": "String"
+			},
+			{
+				"name": "parent_station",
+				"type": "String"
+			},
+			{
+				"name": "wheelchair_boarding",
+				"type": "String"
+			},
+			{
+				"name": "platform_code",
+				"type": "String"
+			},
+			{
+				"name": "zone_id",
+				"type": "String"
+			},
+			{
+				"name": "level_id",
+				"type": "String"
+			}
+		]
+	}
+}
