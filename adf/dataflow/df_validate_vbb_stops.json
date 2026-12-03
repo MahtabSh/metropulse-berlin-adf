@@ -19,6 +19,13 @@
 						"type": "DatasetReference"
 					},
 					"name": "QuarantinedStops"
+				},
+				{
+					"dataset": {
+						"referenceName": "AcceptedStops",
+						"type": "DatasetReference"
+					},
+					"name": "AcceptedStops"
 				}
 			],
 			"transformations": [
@@ -56,7 +63,14 @@
 				"     preCommands: [],",
 				"     postCommands: [],",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> QuarantinedStops"
+				"     skipDuplicateMapOutputs: true) ~> QuarantinedStops",
+				"SplitData@Accepted sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> AcceptedStops"
 			]
 		}
 	}
