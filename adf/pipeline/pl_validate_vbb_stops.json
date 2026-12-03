@@ -17,7 +17,25 @@
 				"typeProperties": {
 					"dataflow": {
 						"referenceName": "df_validate_vbb_stops",
-						"type": "DataFlowReference"
+						"type": "DataFlowReference",
+						"datasetParameters": {
+							"StopsSource": {
+								"folder_path": {
+									"value": "@pipeline().parameters.stops_folder",
+									"type": "Expression"
+								}
+							}
+						},
+						"linkedServiceParameters": {
+							"StopsSource": {
+								"schemaLinkedService": {
+									"folder_path": {
+										"value": "@pipeline().parameters.stops_folder",
+										"type": "Expression"
+									}
+								}
+							}
+						}
 					},
 					"compute": {
 						"coreCount": 8,
