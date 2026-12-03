@@ -27,6 +27,11 @@
 				}
 			}
 		],
+		"parameters": {
+			"stops_folder": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
