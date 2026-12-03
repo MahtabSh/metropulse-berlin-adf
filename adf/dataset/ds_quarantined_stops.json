@@ -10,7 +10,10 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"folderPath": "_test/stops-fixture-output/quarantine",
+				"folderPath": {
+					"value": "concat('_quality/quarantine/run_id=', pipeline().RunId)",
+					"type": "Expression"
+				},
 				"fileSystem": "staging"
 			},
 			"columnDelimiter": ",",
