@@ -60,6 +60,35 @@
 						}
 					}
 				}
+			},
+			{
+				"name": "Run_VBB_Validation_Stops",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Run_VBB_Extraction",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pl_validate_vbb_stops",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"stops_folder": {
+							"value": "@concat('vbb/gtfs-static/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId, '/gtfs.zip')",
+							"type": "Expression"
+						}
+					}
+				}
 			}
 		],
 		"parameters": {
