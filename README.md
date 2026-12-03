@@ -35,6 +35,10 @@ flowchart LR
 
 The current sink datasets write separate CSV outputs under `staging/_test/stops-fixture-output/validated` and `staging/_test/stops-fixture-output/quarantine`. These paths are shared across runs. For an isolated fixture test, use separate output folders. See the [validation and test guide](docs/milestone-4-data-quality.md).
 
+## Next milestone · Failure, recovery, and alerting
+
+Milestone 5 is planned. The drill isolates each validation attempt’s outputs, forces a missing-file failure, replays validation after the test file is restored, and checks delivery of an Azure Monitor email. [Follow the Milestone 5 runbook](docs/milestone-5-recovery-runbook.md).
+
 ## Run the Azure pipeline
 
 1. Configure an Azure Data Factory and an ADLS Gen2 account with private `raw` and `staging` containers. Grant the factory's managed identity **Storage Blob Data Contributor** on both containers.
