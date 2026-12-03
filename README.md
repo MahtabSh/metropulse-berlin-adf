@@ -1,6 +1,6 @@
 # MetroPulse Berlin
 
-Azure Data Factory ingests the VBB timetable and an Open-Meteo forecast into Azure Data Lake Storage Gen2. The same run extracts the VBB ZIP into a staging container and retains the original archive. A separate Python notebook counts scheduled departures at Berlin Hauptbahnhof.
+Azure Data Factory ingests the VBB timetable and an Open-Meteo forecast into Azure Data Lake Storage Gen2. The same run extracts the timetable, then validates the stop records. A separate Python notebook counts scheduled departures at Berlin Hauptbahnhof.
 
 ![Hourly scheduled departures at Berlin Hauptbahnhof for the 28 November 2026 service day, including trips after midnight](docs/scheduled-departures.png)
 
@@ -16,11 +16,24 @@ flowchart LR
     I --> R[ADLS raw container]
     R -->|Read ZIP after successful ingestion| X[ADF ZIP extraction]
     X --> S[ADLS staging container]
+    S -->|stops.txt| Q[ADF Mapping Data Flow]
+    Q --> A[Accepted stops]
+    Q --> B[Quarantined stops with rejection reason]
     S -.->|Download matching GTFS files| N[Local Python notebook]
     N --> H[Hourly departures chart]
 ```
 
-`pl_metropulse_daily` waits for `pl_ingest_sources` to finish before calling `pl_prepare_vbb_static`. Both child pipelines receive the ingestion date and parent run ID, so the extraction reads the archive created by that run. The notebook analyzes timetable data locally. The weather forecast is retained in `raw` for separate use.
+`pl_metropulse_daily` waits for ingestion, then extraction, then stop validation. It uses the ingestion date and parent run ID to pass the exact staged batch folder to `pl_validate_vbb_stops`. The original ZIP and forecast remain in `raw`.
+
+## Milestone 4 · Validate the stop records
+
+![Parent pipeline with successful ingestion, extraction, and stop validation](docs/adf-milestone-4-pipeline.png)
+
+`df_validate_vbb_stops` reads staged `stops.txt`. A Conditional Split sends null, empty, or whitespace-only `stop_id` values to quarantine, with a `reject_reason` column. Records with a populated ID go to the accepted sink.
+
+![Mapping Data Flow showing the accepted and quarantined branches](docs/adf-milestone-4-data-flow.png)
+
+The current sink datasets write separate CSV outputs under `staging/_test/stops-fixture-output/validated` and `staging/_test/stops-fixture-output/quarantine`. These paths are shared across runs. For an isolated fixture test, use separate output folders. See the [validation and test guide](docs/milestone-4-data-quality.md).
 
 ## Run the Azure pipeline
 

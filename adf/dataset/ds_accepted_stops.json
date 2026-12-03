@@ -1,0 +1,23 @@
+{
+	"name": "ds_accepted_stops",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_adls_metropulse",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": "_test/stops-fixture-output/validated",
+				"fileSystem": "staging"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}

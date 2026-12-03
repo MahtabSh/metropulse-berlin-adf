@@ -1,0 +1,77 @@
+{
+	"name": "df_validate_vbb_stops",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_vbb_stops_source",
+						"type": "DatasetReference"
+					},
+					"name": "StopsSource"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_quarantined_stops",
+						"type": "DatasetReference"
+					},
+					"name": "QuarantinedStops"
+				},
+				{
+					"dataset": {
+						"referenceName": "ds_accepted_stops",
+						"type": "DatasetReference"
+					},
+					"name": "AcceptedStops"
+				}
+			],
+			"transformations": [
+				{
+					"name": "SplitData"
+				},
+				{
+					"name": "rejectionReason"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          stop_id as string,",
+				"          stop_code as string,",
+				"          stop_name as string,",
+				"          stop_desc as string,",
+				"          stop_lat as string,",
+				"          stop_lon as string,",
+				"          location_type as string,",
+				"          parent_station as string,",
+				"          wheelchair_boarding as string,",
+				"          platform_code as string,",
+				"          zone_id as string,",
+				"          level_id as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> StopsSource",
+				"StopsSource split(isNull(stop_id) || trim(stop_id) == '',",
+				"     disjoint: false) ~> SplitData@(Rejected, Accepted)",
+				"SplitData@Rejected derive(reject_reason = 'missing step id') ~> rejectionReason",
+				"rejectionReason sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> QuarantinedStops",
+				"SplitData@Accepted sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> AcceptedStops"
+			]
+		}
+	}
+}

@@ -1,0 +1,3 @@
+stop_id,stop_code,stop_name,stop_desc,stop_lat,stop_lon,location_type,parent_station,wheelchair_boarding,platform_code,zone_id,level_id
+fixture-stop-1,,Valid test stop,,52.5256,13.3691,0,,,,,
+,,Missing ID test stop,,52.5256,13.3691,0,,,,,
