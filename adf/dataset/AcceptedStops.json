@@ -10,7 +10,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"folderPath": "\t_test/stops-fixture-output/validated",
+				"folderPath": "_test/stops-fixture-output/validated",
 				"fileSystem": "staging"
 			},
 			"columnDelimiter": ",",
