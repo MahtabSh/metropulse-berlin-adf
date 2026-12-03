@@ -1,5 +1,5 @@
 {
-	"name": "AcceptedStops",
+	"name": "ds_accepted_stops",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_adls_metropulse",

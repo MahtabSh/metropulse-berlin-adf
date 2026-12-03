@@ -15,14 +15,14 @@
 			"sinks": [
 				{
 					"dataset": {
-						"referenceName": "QuarantinedStops",
+						"referenceName": "ds_quarantined_stops",
 						"type": "DatasetReference"
 					},
 					"name": "QuarantinedStops"
 				},
 				{
 					"dataset": {
-						"referenceName": "AcceptedStops",
+						"referenceName": "ds_accepted_stops",
 						"type": "DatasetReference"
 					},
 					"name": "AcceptedStops"

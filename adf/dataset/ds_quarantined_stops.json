@@ -1,5 +1,5 @@
 {
-	"name": "QuarantinedStops",
+	"name": "ds_quarantined_stops",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_adls_metropulse",
