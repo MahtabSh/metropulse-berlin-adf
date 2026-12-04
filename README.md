@@ -25,7 +25,7 @@ flowchart LR
 
 `pl_metropulse_daily` waits for ingestion, then extraction, then stop validation. It uses the ingestion date and parent run ID to pass the exact staged batch folder to `pl_validate_vbb_stops`. The original ZIP and forecast remain in `raw`.
 
-## Milestone 4 · Validate the stop records
+## Stop data quality
 
 ![Parent pipeline with successful ingestion, extraction, and stop validation](docs/adf-milestone-4-pipeline.png)
 
@@ -33,11 +33,11 @@ flowchart LR
 
 ![Mapping Data Flow showing the accepted and quarantined branches](docs/adf-milestone-4-data-flow.png)
 
-The checked-in Milestone 4 sink definitions use shared fixture output folders. The recovery drill below documents how to configure per-run folders in ADF Studio. See the [validation and test guide](docs/milestone-4-data-quality.md).
+The checked-in sink definitions use shared fixture output folders. The recovery drill below documents how to configure per-run folders in ADF Studio. See the [validation and test guide](docs/milestone-4-data-quality.md).
 
-## Milestone 5 · Failure, recovery, and alerting
+## Failure, recovery, and alerting
 
-**Completed in Azure.** The recovery drill isolated each validation attempt’s outputs, forced a missing-file failure, reran validation after the fixture was uploaded, and tested Azure Monitor email delivery. [Reproduce the drill with the Milestone 5 runbook](docs/milestone-5-recovery-runbook.md).
+The Azure recovery drill isolated each validation attempt’s outputs, forced a missing-file failure, reran validation after the fixture was uploaded, and tested Azure Monitor email delivery. [Reproduce the drill with the recovery runbook](docs/milestone-5-recovery-runbook.md).
 
 ## Run the Azure pipeline
 
