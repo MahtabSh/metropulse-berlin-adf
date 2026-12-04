@@ -108,7 +108,14 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/Users/mahtabshahsavan88@gmail.com/MetroPulse/build_hourly_departures"
+				},
+				"linkedServiceName": {
+					"referenceName": "ls_databricks_metropulse_dev",
+					"type": "LinkedServiceReference"
+				}
 			}
 		],
 		"parameters": {
