@@ -1,0 +1,20 @@
+{
+	"name": "ls_databricks_metropulse_dev",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405611008731220.0.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/7a2b5a88-cb83-46f5-b070-9623ca3d6a09/resourceGroups/rg-metropulse-dev/providers/Microsoft.Databricks/workspaces/ac-metropulse-dev",
+			"newClusterNodeType": "Standard_D4_v5",
+			"newClusterNumOfWorker": "1",
+			"newClusterSparkEnvVars": {
+				"PYSPARK_PYTHON": "/databricks/python3/bin/python3"
+			},
+			"newClusterVersion": "16.4.x-scala2.12",
+			"clusterOption": "Fixed",
+			"newClusterInitScripts": []
+		}
+	}
+}
