@@ -110,7 +110,18 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"notebookPath": "/Users/mahtabshahsavan88@gmail.com/MetroPulse/build_hourly_departures"
+					"notebookPath": "/Users/mahtabshahsavan88@gmail.com/MetroPulse/build_hourly_departures",
+					"baseParameters": {
+						"stops_folder": {
+							"value": "@concat('/Volumes/ac_metropulse_dev/default/staged_gtfs/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId, '/gtfs.zip')",
+							"type": "Expression"
+						},
+						"service_date": {
+							"value": "@pipeline().parameters.service_date",
+							"type": "Expression"
+						},
+						"station_id": "de:11000:900003201"
+					}
 				},
 				"linkedServiceName": {
 					"referenceName": "ls_databricks_metropulse_dev",
@@ -120,6 +131,9 @@
 		],
 		"parameters": {
 			"ingestion_date": {
+				"type": "string"
+			},
+			"service_date": {
 				"type": "string"
 			}
 		},
