@@ -1,6 +1,6 @@
 # Milestone 5 · Failure, recovery, and alerting
 
-Status: planned. This drill reuses the Milestone 4 stop validator and [two-row fixture](../tests/fixtures/stops.txt).
+**Status: completed in Azure.** Use this runbook to reproduce the drill with the Milestone 4 stop validator and [two-row fixture](../tests/fixtures/stops.txt).
 
 ## 1. Isolate the output of each validation run
 

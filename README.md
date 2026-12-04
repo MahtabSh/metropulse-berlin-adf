@@ -33,11 +33,11 @@ flowchart LR
 
 ![Mapping Data Flow showing the accepted and quarantined branches](docs/adf-milestone-4-data-flow.png)
 
-The current sink datasets write separate CSV outputs under `staging/_test/stops-fixture-output/validated` and `staging/_test/stops-fixture-output/quarantine`. These paths are shared across runs. For an isolated fixture test, use separate output folders. See the [validation and test guide](docs/milestone-4-data-quality.md).
+The checked-in Milestone 4 sink definitions use shared fixture output folders. The recovery drill below documents how to configure per-run folders in ADF Studio. See the [validation and test guide](docs/milestone-4-data-quality.md).
 
-## Next milestone · Failure, recovery, and alerting
+## Milestone 5 · Failure, recovery, and alerting
 
-Milestone 5 is planned. The drill isolates each validation attempt’s outputs, forces a missing-file failure, replays validation after the test file is restored, and checks delivery of an Azure Monitor email. [Follow the Milestone 5 runbook](docs/milestone-5-recovery-runbook.md).
+**Completed in Azure.** The recovery drill isolated each validation attempt’s outputs, forced a missing-file failure, reran validation after the fixture was uploaded, and tested Azure Monitor email delivery. [Reproduce the drill with the Milestone 5 runbook](docs/milestone-5-recovery-runbook.md).
 
 ## Run the Azure pipeline
 

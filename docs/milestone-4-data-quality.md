@@ -6,6 +6,6 @@ For a small independent test, upload [the two-row fixture](../tests/fixtures/sto
 
 In the `Validate_Stops` activity output, look for one row written by `AcceptedStops` and one by `QuarantinedStops`. The rejected record should carry the reason in `reject_reason`. For a real feed, compare the input count with accepted plus rejected. A sink with no rows can be absent from the activity metrics.
 
-The current sink paths are shared across runs. The validation checks the presence of a stop ID. Duplicate IDs and other GTFS quality rules are outside this check.
+The checked-in Milestone 4 sink paths are shared across runs. The validation checks the presence of a stop ID. Duplicate IDs and other GTFS quality rules are outside this check.
 
 The [Milestone 5 runbook](milestone-5-recovery-runbook.md) explains how to isolate the outputs, test recovery, and configure a failure alert.
