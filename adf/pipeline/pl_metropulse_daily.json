@@ -113,7 +113,7 @@
 					"notebookPath": "/Users/mahtabshahsavan88@gmail.com/MetroPulse/build_hourly_departures",
 					"baseParameters": {
 						"stops_folder": {
-							"value": "@concat('/Volumes/ac_metropulse_dev/default/staged_gtfs/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId, '/gtfs.zip')",
+							"value": "@concat('/Volumes/ac_metropulse_dev/default/staged_gtfs/ingestion_date=', pipeline().parameters.ingestion_date, '/run_id=', pipeline().RunId, '/gtfs.zip/')",
 							"type": "Expression"
 						},
 						"service_date": {
