@@ -46,6 +46,10 @@ The Azure recovery drill isolated each validation attempt’s outputs, forced a 
 
 ## Scheduled ingestion and hourly departures
 
+![Successful ADF parent pipeline run with source ingestion, VBB extraction, stop validation, and the hourly departures Databricks job](docs/adf-successful-daily-run.png)
+
+All four activities succeeded in the captured run.
+
 The ADF Schedule trigger supplies `ingestion_date` as a Berlin calendar date, using the scheduled execution time as the input. For a manual run, enter the intended batch date in `YYYY-MM-DD` format.
 
 ```text
